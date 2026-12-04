@@ -1,0 +1,177 @@
+{
+  "autosalonas": {
+    "pavadinimas": "UAB Pavyzdinis autosalonas",
+    "adresas": {
+      "miestas": "Vilnius",
+      "gatve": "Saulėtekio al. 1",
+      "pasto_kodas": "LT-10221"
+    },
+    "automobiliai": [
+      {
+        "vin": "WVWZZZCDZTW100001",
+        "busena": "naujas",
+        "marke": "Volkswagen",
+        "modelis": "Golf Variant",
+        "pagaminimo_data": "2026-03-14",
+        "rida": 15,
+        "kaina": {
+          "valiuta": "EUR",
+          "suma": 31990.5
+        },
+        "variklis": {
+          "kuras": "benzinas",
+          "turis": 1.5,
+          "galia": 110
+        },
+        "komplektacija": {
+          "pavadinimas": "Life",
+          "iranga": [
+            "Adaptyvi kruizo kontrolė",
+            "Šildomos sėdynės",
+            "LED žibintai"
+          ]
+        }
+      },
+      {
+        "vin": "WBA4Z11000EB20002",
+        "busena": "naudotas",
+        "marke": "BMW",
+        "modelis": "420i Cabrio",
+        "pagaminimo_data": "2018-05-22",
+        "rida": 84500,
+        "kaina": {
+          "valiuta": "EUR",
+          "suma": 23450.75
+        },
+        "variklis": {
+          "kuras": "benzinas",
+          "turis": 2,
+          "galia": 135
+        },
+        "komplektacija": {
+          "pavadinimas": "Sport Line",
+          "iranga": [
+            "Odinis salonas",
+            "Navigacija"
+          ]
+        }
+      },
+      {
+        "vin": "TMBJJ7NX0T0300003",
+        "busena": "naujas",
+        "marke": "Skoda",
+        "modelis": "Octavia Combi",
+        "pagaminimo_data": "2026-06-02",
+        "rida": 8,
+        "kaina": {
+          "valiuta": "EUR",
+          "suma": 28990.9
+        },
+        "variklis": {
+          "kuras": "dyzelinas",
+          "turis": 2,
+          "galia": 85
+        },
+        "komplektacija": {
+          "pavadinimas": "Style",
+          "iranga": [
+            "Galinio vaizdo kamera",
+            "Bekontaktis raktas",
+            "Šildomas vairas"
+          ]
+        }
+      },
+      {
+        "vin": "SB1Z93BE10E400004",
+        "busena": "naudotas",
+        "marke": "Toyota",
+        "modelis": "Corolla Touring Sports",
+        "pagaminimo_data": "2021-09-30",
+        "rida": 61200,
+        "kaina": {
+          "valiuta": "EUR",
+          "suma": 18750.4
+        },
+        "variklis": {
+          "kuras": "hibridas",
+          "turis": 1.8,
+          "galia": 72
+        },
+        "komplektacija": {
+          "pavadinimas": "Comfort",
+          "iranga": [
+            "Kruizo kontrolė",
+            "Dviejų zonų klimato kontrolė"
+          ]
+        }
+      }
+    ],
+    "darbuotojai": [
+      {
+        "id": "D01",
+        "pareigos": "vadybininkas",
+        "vardas": "Tomas",
+        "pavarde": "Petraitis",
+        "idarbinimo_data": "2021-02-01"
+      },
+      {
+        "id": "D02",
+        "pareigos": "vadybininkas",
+        "vardas": "Eglė",
+        "pavarde": "Kazlauskienė",
+        "idarbinimo_data": "2023-09-15"
+      },
+      {
+        "id": "D03",
+        "pareigos": "vadovas",
+        "vardas": "Mantas",
+        "pavarde": "Jonaitis",
+        "idarbinimo_data": "2019-04-10"
+      }
+    ],
+    "pasiulymai": [
+      {
+        "id": "P01",
+        "automobilis": "WBA4Z11000EB20002",
+        "darbuotojas": "D01",
+        "pateikimo_data": "2026-09-20",
+        "klientas": {
+          "vardas": "Lukas",
+          "pavarde": "Stankevičius"
+        },
+        "siuloma_kaina": {
+          "valiuta": "EUR",
+          "suma": 22900
+        }
+      },
+      {
+        "id": "P02",
+        "automobilis": "TMBJJ7NX0T0300003",
+        "darbuotojas": "D02",
+        "pateikimo_data": "2026-09-28",
+        "klientas": {
+          "vardas": "Rūta",
+          "pavarde": "Vaitkutė"
+        },
+        "siuloma_kaina": {
+          "valiuta": "EUR",
+          "suma": 27990.9
+        }
+      },
+      {
+        "id": "P03",
+        "automobilis": "WBA4Z11000EB20002",
+        "darbuotojas": "D02",
+        "pateikimo_data": "2026-10-02",
+        "klientas": {
+          "vardas": "Jonas",
+          "pavarde": "Mikalauskas"
+        },
+        "siuloma_kaina": {
+          "valiuta": "EUR",
+          "suma": 23100.5
+        }
+      }
+    ]
+  }
+}
