@@ -1,0 +1,317 @@
+@base = http://localhost:3000/api
+
+### API informacija
+GET {{base}}
+
+### ===================== SALONAS =====================
+
+### Salono informacija
+GET {{base}}/salonas
+
+### Atnaujinti saloną
+PUT {{base}}/salonas
+Content-Type: application/json
+
+{
+    "pavadinimas": "UAB Pavyzdinis autosalonas",
+    "adresas": { "miestas": "Kaunas", "gatve": "Laisvės al. 1", "pasto_kodas": "LT-44001" }
+}
+
+### 400 - tuščias pavadinimas, blogas pašto kodas
+PUT {{base}}/salonas
+Content-Type: application/json
+
+{
+    "pavadinimas": "",
+    "adresas": { "miestas": "Kaunas", "gatve": "Laisvės al. 1", "pasto_kodas": "44001" }
+}
+
+### ===================== AUTOMOBILIAI =====================
+
+### Visi automobiliai
+GET {{base}}/automobiliai
+
+### Vienas automobilis
+GET {{base}}/automobiliai/WBA4Z11000EB20002
+
+### 404 - nėra tokio VIN
+GET {{base}}/automobiliai/NEEGZISTUOJA
+
+### Naujas automobilis (201 + Location)
+POST {{base}}/automobiliai
+Content-Type: application/json
+
+{
+    "vin": "YV1ZWA8U0N1500005",
+    "busena": "naujas",
+    "marke": "Volvo",
+    "modelis": "XC40 Recharge",
+    "pagaminimo_data": "2026-01-10",
+    "rida": 5,
+    "kaina": { "valiuta": "EUR", "suma": 45990, "su_pvm": true },
+    "variklis": { "kuras": "elektra", "baterijos_talpa": 78, "galia": 300 },
+    "komplektacija": { "pavadinimas": "Ultimate", "iranga": ["Panoraminis stogas", "Šildomos sėdynės"] }
+}
+
+### 409 - toks VIN jau yra (paleisti po ankstesnės užklausos)
+POST {{base}}/automobiliai
+Content-Type: application/json
+
+{
+    "vin": "YV1ZWA8U0N1500005",
+    "busena": "naujas",
+    "marke": "Volvo",
+    "modelis": "XC40 Recharge",
+    "pagaminimo_data": "2026-01-10",
+    "rida": 5,
+    "kaina": { "valiuta": "EUR", "suma": 45990 },
+    "variklis": { "kuras": "elektra", "baterijos_talpa": 78, "galia": 300 },
+    "komplektacija": { "pavadinimas": "Ultimate", "iranga": ["Panoraminis stogas"] }
+}
+
+### 400 - trūksta privalomų laukų, tuščia markė
+POST {{base}}/automobiliai
+Content-Type: application/json
+
+{
+    "marke": ""
+}
+
+### 400 - blogas VIN, naujas su rida > 100, elektromobilis su tūriu, papildomas laukas
+POST {{base}}/automobiliai
+Content-Type: application/json
+
+{
+    "vin": "BLOGAS",
+    "busena": "naujas",
+    "marke": "Volvo",
+    "modelis": "XC40",
+    "pagaminimo_data": "2026-01-10",
+    "rida": 500,
+    "kaina": { "valiuta": "EUR", "suma": 45990 },
+    "variklis": { "kuras": "elektra", "turis": 2.0, "galia": 300 },
+    "komplektacija": { "pavadinimas": "Ultimate", "iranga": ["Panoraminis stogas"] },
+    "spalva": "raudona"
+}
+
+### 400 - neteisingi tipai ir neleistinos reikšmės
+POST {{base}}/automobiliai
+Content-Type: application/json
+
+{
+    "vin": "YV1ZWA8U0N1500006",
+    "busena": "senas",
+    "marke": "Volvo",
+    "modelis": "XC40",
+    "pagaminimo_data": "2026-13-40",
+    "rida": "penki",
+    "kaina": { "valiuta": "LTL", "suma": -1 },
+    "variklis": { "kuras": "dyzelinas", "turis": 2.0, "galia": 2000 },
+    "komplektacija": { "pavadinimas": "Ultimate", "iranga": ["A", "A"] }
+}
+
+### Atnaujinti automobilį (VIN kūne galima nenurodyti)
+PUT {{base}}/automobiliai/YV1ZWA8U0N1500005
+Content-Type: application/json
+
+{
+    "busena": "naujas",
+    "marke": "Volvo",
+    "modelis": "XC40 Recharge",
+    "pagaminimo_data": "2026-01-10",
+    "rida": 50,
+    "kaina": { "valiuta": "EUR", "suma": 43990, "su_pvm": true },
+    "variklis": { "kuras": "elektra", "baterijos_talpa": 78, "galia": 300 },
+    "komplektacija": { "pavadinimas": "Ultimate", "iranga": ["Panoraminis stogas"] }
+}
+
+### 400 - VIN kūne nesutampa su VIN adrese
+PUT {{base}}/automobiliai/YV1ZWA8U0N1500005
+Content-Type: application/json
+
+{
+    "vin": "WBA4Z11000EB20002",
+    "busena": "naujas",
+    "marke": "Volvo",
+    "modelis": "XC40 Recharge",
+    "pagaminimo_data": "2026-01-10",
+    "rida": 50,
+    "kaina": { "valiuta": "EUR", "suma": 43990 },
+    "variklis": { "kuras": "elektra", "baterijos_talpa": 78, "galia": 300 },
+    "komplektacija": { "pavadinimas": "Ultimate", "iranga": ["Panoraminis stogas"] }
+}
+
+### 404 - atnaujinamas neegzistuojantis automobilis
+PUT {{base}}/automobiliai/NEEGZISTUOJA
+Content-Type: application/json
+
+{
+    "busena": "naudotas",
+    "marke": "Audi",
+    "modelis": "A4",
+    "pagaminimo_data": "2020-01-10",
+    "rida": 50000,
+    "kaina": { "valiuta": "EUR", "suma": 20000 },
+    "variklis": { "kuras": "dyzelinas", "turis": 2.0, "galia": 140 },
+    "komplektacija": { "pavadinimas": "Base", "iranga": ["Navigacija"] }
+}
+
+### Ištrinti automobilį (204)
+DELETE {{base}}/automobiliai/YV1ZWA8U0N1500005
+
+### 409 - automobilis turi pasiūlymų (grąžinamas jų sąrašas)
+DELETE {{base}}/automobiliai/WBA4Z11000EB20002
+
+### 404 - trinamas neegzistuojantis automobilis
+DELETE {{base}}/automobiliai/NEEGZISTUOJA
+
+### ===================== DARBUOTOJAI =====================
+
+### Visi darbuotojai
+GET {{base}}/darbuotojai
+
+### Vienas darbuotojas
+GET {{base}}/darbuotojai/D01
+
+### Naujas darbuotojas (ID priskiria serveris, pvz. D04)
+POST {{base}}/darbuotojai
+Content-Type: application/json
+
+{
+    "pareigos": "vadybininkas",
+    "vardas": "Ona",
+    "pavarde": "Onaitė",
+    "telefonas": "+37061234567",
+    "kalbos": ["lt", "en"],
+    "el_pastas": ["ona@autosalonas.lt"],
+    "idarbinimo_data": "2026-11-01"
+}
+
+### 400 - ID nurodyti negalima
+POST {{base}}/darbuotojai
+Content-Type: application/json
+
+{
+    "id": "D50",
+    "pareigos": "vadovas",
+    "vardas": "Jonas",
+    "pavarde": "Jonaitis",
+    "idarbinimo_data": "2026-11-01"
+}
+
+### 400 - blogos pareigos, telefonas, kartojasi kalbos, blogas el. paštas
+POST {{base}}/darbuotojai
+Content-Type: application/json
+
+{
+    "pareigos": "direktorius",
+    "vardas": "Ona",
+    "pavarde": "Onaitė",
+    "telefonas": "861234567",
+    "kalbos": ["lt", "lt"],
+    "el_pastas": ["ne-pastas"],
+    "idarbinimo_data": "2026-11-01"
+}
+
+### Atnaujinti darbuotoją
+PUT {{base}}/darbuotojai/D04
+Content-Type: application/json
+
+{
+    "pareigos": "vadovas",
+    "vardas": "Ona",
+    "pavarde": "Onaitė",
+    "idarbinimo_data": "2026-11-01"
+}
+
+### Ištrinti darbuotoją (204)
+DELETE {{base}}/darbuotojai/D04
+
+### 409 - darbuotojas turi pasiūlymų
+DELETE {{base}}/darbuotojai/D02
+
+### ===================== PASIŪLYMAI =====================
+
+### Visi pasiūlymai
+GET {{base}}/pasiulymai
+
+### Vienas pasiūlymas
+GET {{base}}/pasiulymai/P01
+
+### Naujas pasiūlymas (ID priskiria serveris, pvz. P04)
+POST {{base}}/pasiulymai
+Content-Type: application/json
+
+{
+    "automobilis": "WVWZZZCDZTW100001",
+    "darbuotojas": "D03",
+    "pateikimo_data": "2026-12-04",
+    "klientas": { "vardas": "Rokas", "pavarde": "Rokaitis", "el_pastas": "rokas@pastas.lt" },
+    "siuloma_kaina": { "valiuta": "EUR", "suma": 30000 }
+}
+
+### 400 - nurodytas automobilis ir darbuotojas neegzistuoja
+POST {{base}}/pasiulymai
+Content-Type: application/json
+
+{
+    "automobilis": "AAAAAAAAAAAAAAAAA",
+    "darbuotojas": "D77",
+    "pateikimo_data": "2026-12-04",
+    "klientas": { "vardas": "Rokas", "pavarde": "Rokaitis" },
+    "siuloma_kaina": { "valiuta": "EUR", "suma": 30000 }
+}
+
+### 400 - bloga data, valiuta, per maža suma
+POST {{base}}/pasiulymai
+Content-Type: application/json
+
+{
+    "automobilis": "WVWZZZCDZTW100001",
+    "darbuotojas": "D03",
+    "pateikimo_data": "2026-02-31x",
+    "klientas": { "vardas": "Rokas", "pavarde": "Rokaitis" },
+    "siuloma_kaina": { "valiuta": "LTL", "suma": 100 }
+}
+
+### Atnaujinti pasiūlymą
+PUT {{base}}/pasiulymai/P04
+Content-Type: application/json
+
+{
+    "automobilis": "WVWZZZCDZTW100001",
+    "darbuotojas": "D03",
+    "pateikimo_data": "2026-12-04",
+    "klientas": { "vardas": "Rokas", "pavarde": "Rokaitis" },
+    "siuloma_kaina": { "valiuta": "EUR", "suma": 31000 }
+}
+
+### Ištrinti pasiūlymą (204)
+DELETE {{base}}/pasiulymai/P04
+
+### ===================== ANTRAŠTĖS IR FORMATAS =====================
+
+### 415 - Content-Type ne JSON
+POST {{base}}/automobiliai
+Content-Type: text/plain
+
+vin=YV1ZWA8U0N1500005
+
+### 406 - Accept nepriima JSON
+GET {{base}}/automobiliai
+Accept: application/xml
+
+### 400 - sugadintas JSON
+POST {{base}}/automobiliai
+Content-Type: application/json
+
+{ "vin": "YV1ZWA8U0N1500005",
+
+### 400 - kūnas ne objektas
+POST {{base}}/automobiliai
+Content-Type: application/json
+
+[1, 2, 3]
+
+### 404 - nežinomas maršrutas
+GET {{base}}/nera

@@ -1,0 +1,1074 @@
+{
+  "info": {
+    "name": "Autosalono REST API",
+    "description": "Autosalono REST API užklausų pavyzdžiai: CRUD operacijos ir klaidų scenarijai (3 laboratorinis darbas)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Bendra",
+      "item": [
+        {
+          "name": "API informacija",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Salonas",
+      "item": [
+        {
+          "name": "Salono informacija",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/salonas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "salonas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atnaujinti saloną",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/salonas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "salonas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"pavadinimas\": \"UAB Pavyzdinis autosalonas\",\n    \"adresas\": { \"miestas\": \"Kaunas\", \"gatve\": \"Laisvės al. 1\", \"pasto_kodas\": \"LT-44001\" }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - tuščias pavadinimas, blogas pašto kodas",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/salonas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "salonas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"pavadinimas\": \"\",\n    \"adresas\": { \"miestas\": \"Kaunas\", \"gatve\": \"Laisvės al. 1\", \"pasto_kodas\": \"44001\" }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Automobiliai",
+      "item": [
+        {
+          "name": "Visi automobiliai",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vienas automobilis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/WBA4Z11000EB20002",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "WBA4Z11000EB20002"
+              ]
+            }
+          }
+        },
+        {
+          "name": "404 - nėra tokio VIN",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/NEEGZISTUOJA",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "NEEGZISTUOJA"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Naujas automobilis (201 + Location)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vin\": \"YV1ZWA8U0N1500005\",\n    \"busena\": \"naujas\",\n    \"marke\": \"Volvo\",\n    \"modelis\": \"XC40 Recharge\",\n    \"pagaminimo_data\": \"2026-01-10\",\n    \"rida\": 5,\n    \"kaina\": { \"valiuta\": \"EUR\", \"suma\": 45990, \"su_pvm\": true },\n    \"variklis\": { \"kuras\": \"elektra\", \"baterijos_talpa\": 78, \"galia\": 300 },\n    \"komplektacija\": { \"pavadinimas\": \"Ultimate\", \"iranga\": [\"Panoraminis stogas\", \"Šildomos sėdynės\"] }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 - toks VIN jau yra (paleisti po ankstesnės užklausos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vin\": \"YV1ZWA8U0N1500005\",\n    \"busena\": \"naujas\",\n    \"marke\": \"Volvo\",\n    \"modelis\": \"XC40 Recharge\",\n    \"pagaminimo_data\": \"2026-01-10\",\n    \"rida\": 5,\n    \"kaina\": { \"valiuta\": \"EUR\", \"suma\": 45990 },\n    \"variklis\": { \"kuras\": \"elektra\", \"baterijos_talpa\": 78, \"galia\": 300 },\n    \"komplektacija\": { \"pavadinimas\": \"Ultimate\", \"iranga\": [\"Panoraminis stogas\"] }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - trūksta privalomų laukų, tuščia markė",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"marke\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - blogas VIN, naujas su rida > 100, elektromobilis su tūriu, papildomas laukas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vin\": \"BLOGAS\",\n    \"busena\": \"naujas\",\n    \"marke\": \"Volvo\",\n    \"modelis\": \"XC40\",\n    \"pagaminimo_data\": \"2026-01-10\",\n    \"rida\": 500,\n    \"kaina\": { \"valiuta\": \"EUR\", \"suma\": 45990 },\n    \"variklis\": { \"kuras\": \"elektra\", \"turis\": 2.0, \"galia\": 300 },\n    \"komplektacija\": { \"pavadinimas\": \"Ultimate\", \"iranga\": [\"Panoraminis stogas\"] },\n    \"spalva\": \"raudona\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - neteisingi tipai ir neleistinos reikšmės",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vin\": \"YV1ZWA8U0N1500006\",\n    \"busena\": \"senas\",\n    \"marke\": \"Volvo\",\n    \"modelis\": \"XC40\",\n    \"pagaminimo_data\": \"2026-13-40\",\n    \"rida\": \"penki\",\n    \"kaina\": { \"valiuta\": \"LTL\", \"suma\": -1 },\n    \"variklis\": { \"kuras\": \"dyzelinas\", \"turis\": 2.0, \"galia\": 2000 },\n    \"komplektacija\": { \"pavadinimas\": \"Ultimate\", \"iranga\": [\"A\", \"A\"] }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atnaujinti automobilį (VIN kūne galima nenurodyti)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/YV1ZWA8U0N1500005",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "YV1ZWA8U0N1500005"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"busena\": \"naujas\",\n    \"marke\": \"Volvo\",\n    \"modelis\": \"XC40 Recharge\",\n    \"pagaminimo_data\": \"2026-01-10\",\n    \"rida\": 50,\n    \"kaina\": { \"valiuta\": \"EUR\", \"suma\": 43990, \"su_pvm\": true },\n    \"variklis\": { \"kuras\": \"elektra\", \"baterijos_talpa\": 78, \"galia\": 300 },\n    \"komplektacija\": { \"pavadinimas\": \"Ultimate\", \"iranga\": [\"Panoraminis stogas\"] }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - VIN kūne nesutampa su VIN adrese",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/YV1ZWA8U0N1500005",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "YV1ZWA8U0N1500005"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vin\": \"WBA4Z11000EB20002\",\n    \"busena\": \"naujas\",\n    \"marke\": \"Volvo\",\n    \"modelis\": \"XC40 Recharge\",\n    \"pagaminimo_data\": \"2026-01-10\",\n    \"rida\": 50,\n    \"kaina\": { \"valiuta\": \"EUR\", \"suma\": 43990 },\n    \"variklis\": { \"kuras\": \"elektra\", \"baterijos_talpa\": 78, \"galia\": 300 },\n    \"komplektacija\": { \"pavadinimas\": \"Ultimate\", \"iranga\": [\"Panoraminis stogas\"] }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "404 - atnaujinamas neegzistuojantis automobilis",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/NEEGZISTUOJA",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "NEEGZISTUOJA"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"busena\": \"naudotas\",\n    \"marke\": \"Audi\",\n    \"modelis\": \"A4\",\n    \"pagaminimo_data\": \"2020-01-10\",\n    \"rida\": 50000,\n    \"kaina\": { \"valiuta\": \"EUR\", \"suma\": 20000 },\n    \"variklis\": { \"kuras\": \"dyzelinas\", \"turis\": 2.0, \"galia\": 140 },\n    \"komplektacija\": { \"pavadinimas\": \"Base\", \"iranga\": [\"Navigacija\"] }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ištrinti automobilį (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/YV1ZWA8U0N1500005",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "YV1ZWA8U0N1500005"
+              ]
+            }
+          }
+        },
+        {
+          "name": "409 - automobilis turi pasiūlymų (grąžinamas jų sąrašas)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/WBA4Z11000EB20002",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "WBA4Z11000EB20002"
+              ]
+            }
+          }
+        },
+        {
+          "name": "404 - trinamas neegzistuojantis automobilis",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai/NEEGZISTUOJA",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai",
+                "NEEGZISTUOJA"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Darbuotojai",
+      "item": [
+        {
+          "name": "Visi darbuotojai",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vienas darbuotojas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai/D01",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai",
+                "D01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Naujas darbuotojas (ID priskiria serveris, pvz. D04)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"pareigos\": \"vadybininkas\",\n    \"vardas\": \"Ona\",\n    \"pavarde\": \"Onaitė\",\n    \"telefonas\": \"+37061234567\",\n    \"kalbos\": [\"lt\", \"en\"],\n    \"el_pastas\": [\"ona@autosalonas.lt\"],\n    \"idarbinimo_data\": \"2026-11-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - ID nurodyti negalima",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": \"D50\",\n    \"pareigos\": \"vadovas\",\n    \"vardas\": \"Jonas\",\n    \"pavarde\": \"Jonaitis\",\n    \"idarbinimo_data\": \"2026-11-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - blogos pareigos, telefonas, kartojasi kalbos, blogas el. paštas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"pareigos\": \"direktorius\",\n    \"vardas\": \"Ona\",\n    \"pavarde\": \"Onaitė\",\n    \"telefonas\": \"861234567\",\n    \"kalbos\": [\"lt\", \"lt\"],\n    \"el_pastas\": [\"ne-pastas\"],\n    \"idarbinimo_data\": \"2026-11-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atnaujinti darbuotoją",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai/D04",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai",
+                "D04"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"pareigos\": \"vadovas\",\n    \"vardas\": \"Ona\",\n    \"pavarde\": \"Onaitė\",\n    \"idarbinimo_data\": \"2026-11-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ištrinti darbuotoją (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai/D04",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai",
+                "D04"
+              ]
+            }
+          }
+        },
+        {
+          "name": "409 - darbuotojas turi pasiūlymų",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/darbuotojai/D02",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "darbuotojai",
+                "D02"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pasiūlymai",
+      "item": [
+        {
+          "name": "Visi pasiūlymai",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/pasiulymai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pasiulymai"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vienas pasiūlymas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/pasiulymai/P01",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pasiulymai",
+                "P01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Naujas pasiūlymas (ID priskiria serveris, pvz. P04)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/pasiulymai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pasiulymai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"automobilis\": \"WVWZZZCDZTW100001\",\n    \"darbuotojas\": \"D03\",\n    \"pateikimo_data\": \"2026-12-04\",\n    \"klientas\": { \"vardas\": \"Rokas\", \"pavarde\": \"Rokaitis\", \"el_pastas\": \"rokas@pastas.lt\" },\n    \"siuloma_kaina\": { \"valiuta\": \"EUR\", \"suma\": 30000 }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - nurodytas automobilis ir darbuotojas neegzistuoja",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/pasiulymai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pasiulymai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"automobilis\": \"AAAAAAAAAAAAAAAAA\",\n    \"darbuotojas\": \"D77\",\n    \"pateikimo_data\": \"2026-12-04\",\n    \"klientas\": { \"vardas\": \"Rokas\", \"pavarde\": \"Rokaitis\" },\n    \"siuloma_kaina\": { \"valiuta\": \"EUR\", \"suma\": 30000 }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - bloga data, valiuta, per maža suma",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/pasiulymai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pasiulymai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"automobilis\": \"WVWZZZCDZTW100001\",\n    \"darbuotojas\": \"D03\",\n    \"pateikimo_data\": \"2026-02-31x\",\n    \"klientas\": { \"vardas\": \"Rokas\", \"pavarde\": \"Rokaitis\" },\n    \"siuloma_kaina\": { \"valiuta\": \"LTL\", \"suma\": 100 }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atnaujinti pasiūlymą",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/pasiulymai/P04",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pasiulymai",
+                "P04"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"automobilis\": \"WVWZZZCDZTW100001\",\n    \"darbuotojas\": \"D03\",\n    \"pateikimo_data\": \"2026-12-04\",\n    \"klientas\": { \"vardas\": \"Rokas\", \"pavarde\": \"Rokaitis\" },\n    \"siuloma_kaina\": { \"valiuta\": \"EUR\", \"suma\": 31000 }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ištrinti pasiūlymą (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/pasiulymai/P04",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "pasiulymai",
+                "P04"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Antraštės ir formatas",
+      "item": [
+        {
+          "name": "415 - Content-Type ne JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "vin=YV1ZWA8U0N1500005",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "406 - Accept nepriima JSON",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            }
+          }
+        },
+        {
+          "name": "400 - sugadintas JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"vin\": \"YV1ZWA8U0N1500005\",",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - kūnas ne objektas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/automobiliai",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "automobiliai"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[1, 2, 3]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "404 - nežinomas maršrutas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/nera",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "nera"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
