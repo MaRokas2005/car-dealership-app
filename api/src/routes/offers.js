@@ -1,6 +1,6 @@
-const express = require('express');
-const { readData } = require('../storage');
-const { sendError, validateBody, saveDocument, nextId, rejectKeyChange } = require('../helpers');
+import express from 'express';
+import { readData } from '../storage.js';
+import { sendError, validateBody, saveDocument, nextId, rejectKeyChange } from '../helpers.js';
 
 const router = express.Router();
 
@@ -79,4 +79,4 @@ router.delete('/:id', (req, res) => {
     res.status(204).end();
 });
 
-module.exports = router;
+export default router;

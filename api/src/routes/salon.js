@@ -1,6 +1,6 @@
-const express = require('express');
-const { readData } = require('../storage');
-const { validateBody, saveDocument } = require('../helpers');
+import express from 'express';
+import { readData } from '../storage.js';
+import { validateBody, saveDocument } from '../helpers.js';
 
 const router = express.Router();
 
@@ -19,4 +19,4 @@ router.put('/', (req, res) => {
     res.json(req.body);
 });
 
-module.exports = router;
+export default router;

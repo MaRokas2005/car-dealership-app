@@ -1,7 +1,7 @@
-const Ajv = require('ajv');
-const addFormats = require('ajv-formats');
-const draft06MetaSchema = require('ajv/dist/refs/json-schema-draft-06.json');
-const schema = require('../schemas/autosalonas.schema.json');
+import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
+import draft06MetaSchema from 'ajv/dist/refs/json-schema-draft-06.json' with { type: 'json' };
+import schema from '../schemas/autosalonas.schema.json' with { type: 'json' };
 
 const ajv = new Ajv({ allErrors: true, strictTypes: false });
 ajv.addMetaSchema(draft06MetaSchema);
@@ -127,4 +127,4 @@ function validate(name, data) {
     return formatErrors(validator.errors);
 }
 
-module.exports = { validate };
+export { validate };

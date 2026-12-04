@@ -1,8 +1,8 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
-const DATA_FILE = path.join(__dirname, '..', 'data', 'autosalonas.json');
-const SEED_FILE = path.join(__dirname, '..', 'data', 'seed.json');
+const DATA_FILE = path.join(import.meta.dirname, '..', 'data', 'autosalonas.json');
+const SEED_FILE = path.join(import.meta.dirname, '..', 'data', 'seed.json');
 
 function resetData() {
     fs.copyFileSync(SEED_FILE, DATA_FILE);
@@ -19,4 +19,4 @@ function writeData(data) {
     fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + '\n', 'utf-8');
 }
 
-module.exports = { readData, writeData, resetData };
+export { readData, writeData, resetData };

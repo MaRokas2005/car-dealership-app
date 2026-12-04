@@ -1,5 +1,5 @@
-const { validate } = require('./validation');
-const { writeData } = require('./storage');
+import { validate } from './validation.js';
+import { writeData } from './storage.js';
 
 function sendError(res, status, message, extra = {}) {
     return res.status(status).json({ error: message, ...extra });
@@ -38,4 +38,4 @@ function rejectKeyChange(res, body, keyField, keyValue) {
     return false;
 }
 
-module.exports = { sendError, validateBody, saveDocument, nextId, rejectKeyChange };
+export { sendError, validateBody, saveDocument, nextId, rejectKeyChange };

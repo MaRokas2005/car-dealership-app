@@ -1,7 +1,11 @@
-const express = require('express');
-const { sendError } = require('./src/helpers');
-const { validate } = require('./src/validation');
-const { readData } = require('./src/storage');
+import express from 'express';
+import { sendError } from './src/helpers.js';
+import { validate } from './src/validation.js';
+import { readData } from './src/storage.js';
+import salonRouter from './src/routes/salon.js';
+import carsRouter from './src/routes/cars.js';
+import employeesRouter from './src/routes/employees.js';
+import offersRouter from './src/routes/offers.js';
 
 const startupErrors = validate('document', readData());
 if (startupErrors) {
@@ -43,10 +47,10 @@ app.get('/api', (req, res) => {
     });
 });
 
-app.use('/api/salonas', require('./src/routes/salon'));
-app.use('/api/automobiliai', require('./src/routes/cars'));
-app.use('/api/darbuotojai', require('./src/routes/employees'));
-app.use('/api/pasiulymai', require('./src/routes/offers'));
+app.use('/api/salonas', salonRouter);
+app.use('/api/automobiliai', carsRouter);
+app.use('/api/darbuotojai', employeesRouter);
+app.use('/api/pasiulymai', offersRouter);
 
 app.use((req, res) => {
     sendError(res, 404, `Maršrutas ${req.method} ${req.path} nerastas`);
