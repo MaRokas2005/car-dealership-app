@@ -8,4 +8,15 @@ function resetData() {
     fs.copyFileSync(SEED_FILE, DATA_FILE);
 }
 
-module.exports = { resetData };
+function readData() {
+    if (!fs.existsSync(DATA_FILE)) {
+        resetData();
+    }
+    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
+}
+
+function writeData(data) {
+    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + '\n', 'utf-8');
+}
+
+module.exports = { readData, writeData, resetData };
